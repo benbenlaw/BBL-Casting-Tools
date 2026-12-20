@@ -17,6 +17,7 @@
     "#minecraft:axes",
     "#minecraft:shovels",
     "#minecraft:hoes",
-    "#minecraft:enchantable/mining_loot"
+    "#minecraft:enchantable/mining_loot",
+    "#castingtools:annihilation_planes"
   ]
 }

@@ -4,8 +4,6 @@ import com.benbenlaw.casting.Casting;
 import com.benbenlaw.castingtools.CastingTools;
 import com.benbenlaw.castingtools.block.CTBlocks;
 import com.benbenlaw.castingtools.intergration.jei.custom.ModifierRecipe;
-import com.benbenlaw.castingtools.modifier.Modifier;
-import com.benbenlaw.castingtools.utils.CTTags;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
@@ -121,13 +119,13 @@ public class ModifierRecipeCategory implements IRecipeCategory<ModifierRecipe> {
 
         for (TagKey<Item> tag : recipe.modifier().getValidTags()) {
             for (Holder<Item> holder : Objects.requireNonNull(BuiltInRegistries.ITEM.get(tag).orElse(null))) {
-                if (holder.is(CTTags.Items.NOT_MODIFIABLE)) continue;
+                if (recipe.modifier().excludes(holder)) continue;
                 displayStacks.add(new ItemStack(holder.value()));
             }
         }
 
         displayStacks.addAll(recipe.modifier().getValidItems().stream()
-                .filter(item -> !BuiltInRegistries.ITEM.wrapAsHolder(item).is(CTTags.Items.NOT_MODIFIABLE))
+                .filter(item -> !recipe.modifier().excludes(BuiltInRegistries.ITEM.wrapAsHolder(item)))
                 .map(ItemStack::new)
                 .toList());
 

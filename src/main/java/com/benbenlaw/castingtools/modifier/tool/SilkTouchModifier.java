@@ -5,7 +5,7 @@ import com.benbenlaw.castingtools.modifier.ModifierData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -23,7 +23,6 @@ public class SilkTouchModifier extends Modifier {
         BlockState state = event.getState();
         BlockPos pos = event.getPos();
         BlockEntity blockEntity = event.getBlockEntity();
-        Player player = (Player) event.getBreaker();
         ItemStack tool = event.getTool();
 
         ItemStack silkTool = tool.copy();
@@ -33,10 +32,10 @@ public class SilkTouchModifier extends Modifier {
 
         event.setDroppedExperience(0);
         event.getDrops().clear();
-        List<ItemStack> silkDrops = Block.getDrops(state, level, pos, blockEntity, player, silkTool);
+        List<ItemStack> silkDrops = Block.getDrops(state, level, pos, blockEntity, event.getBreaker(), silkTool);
 
         for (ItemStack drop : silkDrops) {
-            Block.popResource(level, pos, drop);
+            event.getDrops().add(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop));
         }
     }
 }

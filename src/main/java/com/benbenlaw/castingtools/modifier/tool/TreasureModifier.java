@@ -5,8 +5,8 @@ import com.benbenlaw.castingtools.modifier.Modifier;
 import com.benbenlaw.castingtools.modifier.ModifierData;
 import com.benbenlaw.core.recipe.ChanceResult;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
@@ -25,7 +25,7 @@ public class TreasureModifier extends Modifier {
 
         for (ChanceResult result : chanceResults) {
             ItemStack itemStack = result.rollOutput(level.getRandom());
-            Block.popResource(level, event.getPos(), itemStack);
+            if (!itemStack.isEmpty()) event.getDrops().add(new ItemEntity(level, event.getPos().getX() + 0.5, event.getPos().getY() + 0.5, event.getPos().getZ() + 0.5, itemStack));
         }
     }
 }

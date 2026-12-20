@@ -15,6 +15,7 @@
     "#castingtools:all_tools",
     "#castingtools:all_armors",
     "#castingtools:all_weapons",
-    "#minecraft:enchantable/durability"
+    "#minecraft:enchantable/durability",
+    "#castingtools:annihilation_planes"
   ]
 }

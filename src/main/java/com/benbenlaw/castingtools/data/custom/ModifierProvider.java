@@ -46,6 +46,7 @@ public class ModifierProvider implements DataProvider {
             add(cachedOutput, futures, "efficiency", 8, 12, 1000)
                     .validItem(tagToString(CTTags.Items.ALL_TOOLS.location()))
                     .validItem(tagToString(ItemTags.MINING_ENCHANTABLE.location()))
+                    .validItem(tagToString(CTTags.Items.ANNIHILATION_PLANES.location()))
                     .additionalValue(0.75)
                     .fluid("casting:molten_redstone", 1350)
                     .associatedEnchantment(Identifier.withDefaultNamespace("efficiency"))
@@ -58,6 +59,7 @@ public class ModifierProvider implements DataProvider {
                     .validItem(tagToString(ItemTags.SHOVELS.location()))
                     .validItem(tagToString(ItemTags.HOES.location()))
                     .validItem(tagToString(ItemTags.MINING_LOOT_ENCHANTABLE.location()))
+                    .validItem(tagToString(CTTags.Items.ANNIHILATION_PLANES.location()))
                     .fluid("casting:molten_lapis", 1350)
                     .incompatibleModifier(CastingTools.identifier("silk_touch"))
                     .associatedEnchantment(Identifier.withDefaultNamespace("fortune"))
@@ -77,6 +79,7 @@ public class ModifierProvider implements DataProvider {
                     .validItem(tagToString(ItemTags.SHOVELS.location()))
                     .validItem(tagToString(ItemTags.HOES.location()))
                     .validItem(tagToString(ItemTags.MINING_LOOT_ENCHANTABLE.location()))
+                    .validItem(tagToString(CTTags.Items.ANNIHILATION_PLANES.location()))
                     .fluid("casting:molten_emerald", 720)
                     .incompatibleModifier(ModifierRegistry.FORTUNE.getId())
                     .incompatibleModifier(ModifierRegistry.PULVERIZING.getId())
@@ -111,6 +114,7 @@ public class ModifierProvider implements DataProvider {
                     .validItem(tagToString(CTTags.Items.ALL_ARMORS.location()))
                     .validItem(tagToString(CTTags.Items.ALL_WEAPONS.location()))
                     .validItem(tagToString(ItemTags.DURABILITY_ENCHANTABLE.location()))
+                    .validItem(tagToString(CTTags.Items.ANNIHILATION_PLANES.location()))
                     .fluid("casting:molten_obsidian", 8000)
                     .incompatibleModifier(CastingTools.identifier("repairing"))
                     .additionalValue(0.1)
@@ -247,6 +251,7 @@ public class ModifierProvider implements DataProvider {
             // Pulverizing
             add(cachedOutput, futures, "pulverizing", 1, 1, 4000)
                     .validItem(tagToString(CTTags.Items.ALL_TOOLS.location()))
+                    .validItem(tagToString(CTTags.Items.ANNIHILATION_PLANES.location()))
                     .ingredient("minecraft:gravel", 64)
                     .incompatibleModifier(ModifierRegistry.SILK_TOUCH.getId())
                     .save();
@@ -254,6 +259,7 @@ public class ModifierProvider implements DataProvider {
             // Treasure
             add(cachedOutput, futures, "treasure", 1, 1, 8000)
                     .validItem(tagToString(CTTags.Items.ALL_TOOLS.location()))
+                    .validItem(tagToString(CTTags.Items.ANNIHILATION_PLANES.location()))
                     .fluid("casting:molten_amethyst", 8000)
                     .incompatibleModifier(ModifierRegistry.SILK_TOUCH.getId())
                     .save();

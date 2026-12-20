@@ -8,6 +8,7 @@ import com.benbenlaw.castingtools.item.CTItems;
 import com.benbenlaw.castingtools.utils.CTTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
@@ -25,9 +26,13 @@ public class CTItemTags extends ItemTagsProvider {
     protected void addTags(HolderLookup.@NotNull Provider provider) {
 
         //Not Modifiable
-        tag(CTTags.Items.NOT_MODIFIABLE)
-                .addOptional(AEParts.ANNIHILATION_PLANE.get())
-        ;
+        tag(CTTags.Items.NOT_MODIFIABLE);
+
+        //Annihilation Planes, these only take modifiers that list this tag
+        tag(CTTags.Items.ANNIHILATION_PLANES)
+                .addOptional(AEParts.ANNIHILATION_PLANE.get());
+        getOrCreateRawBuilder(CTTags.Items.ANNIHILATION_PLANES)
+                .addOptionalElement(Identifier.fromNamespaceAndPath("extendedae", "smart_annihilation_plane"));
 
         //Valid
         tag(CTTags.Items.VALID_UPGRADER_ITEMS);
