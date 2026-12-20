@@ -13,6 +13,7 @@ public class CTTags {
         //Items
         public static final TagKey<Item> ENHANCED = tag(CastingTools.MOD_ID, "is_enhanceable");
         public static final TagKey<Item> NOT_MODIFIABLE = tag(CastingTools.MOD_ID, "not_modifiable");
+        public static final TagKey<Item> ANNIHILATION_PLANES = tag(CastingTools.MOD_ID, "annihilation_planes");
 
         public static final TagKey<Item> ALL_TOOLS = tag(CastingTools.MOD_ID, "all_tools");
         public static final TagKey<Item> ALL_ARMORS = tag(CastingTools.MOD_ID, "all_armors");

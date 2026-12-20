@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "ae2:annihilation_plane",
+      "required": false
+    },
+    {
+      "id": "extendedae:smart_annihilation_plane",
+      "required": false
+    }
+  ]
+}

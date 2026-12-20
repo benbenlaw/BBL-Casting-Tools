@@ -1,7 +1,9 @@
 package com.benbenlaw.castingtools.modifier;
 
+import com.benbenlaw.castingtools.utils.CTTags;
 import com.benbenlaw.castingtools.utils.DropContext;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -153,7 +155,15 @@ public abstract class Modifier {
         }
         return Set.of();
     }
+
+    /** Not modifiable items, and planes for modifiers that don't list the plane tag since the enchantable tags would let useless ones on. */
+    public boolean excludes(Holder<Item> item) {
+        if (item.is(CTTags.Items.NOT_MODIFIABLE)) return true;
+        return item.is(CTTags.Items.ANNIHILATION_PLANES) && !getValidTags().contains(CTTags.Items.ANNIHILATION_PLANES);
+    }
+
     public boolean isValid(ItemStack stack) {
+        if (stack.is(CTTags.Items.ANNIHILATION_PLANES) && !getValidTags().contains(CTTags.Items.ANNIHILATION_PLANES)) return false;
         if (!getValidItems().isEmpty() && getValidItems().contains(stack.getItem())) return true;
         if (!getValidTags().isEmpty() && getValidTags().stream().anyMatch(stack::is)) return true;
         return false;

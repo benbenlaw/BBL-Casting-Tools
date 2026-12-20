@@ -10,6 +10,7 @@
   "max_level": 8,
   "valid_items": [
     "#castingtools:all_tools",
-    "#minecraft:enchantable/mining"
+    "#minecraft:enchantable/mining",
+    "#castingtools:annihilation_planes"
   ]
 }
